@@ -1,0 +1,49 @@
+---
+import { getCollection } from "astro:content"
+
+import BaseLayout from "@layouts/BaseLayout.astro"
+import Prose from "@components/common/Prose.astro"
+import ProfileHeader from "@components/section/profile/ProfileHeader.astro"
+import WorkExperience from "@components/section/work/WorkExperience.astro"
+import CertificationCard from "@components/section/certifications/CertificationCard.astro"
+
+
+const { frontmatter } = Astro.props
+const { title, description } = frontmatter.data
+
+const jobs = await getCollection("jobs")
+const certifications = await getCollection("certifications")
+---
+
+<BaseLayout title={title} description={description}>
+  <section class="pt-2 pb-12">
+    <ProfileHeader />
+  </section>
+
+
+  <Prose>
+    <slot />
+  </Prose>
+
+<section class="py-6">
+ <Prose class="prose-h2:font-medium">
+  <h2>Work Experience</h2>
+</Prose>
+
+  <ul class="mt-5 flex flex-col gap-8">
+    {jobs.map((job) => <WorkExperience entry={job} />)}
+  </ul>
+</section>
+
+<section class="py-6">
+  <Prose>
+    <h2>Certifications</h2>
+  </Prose>
+
+  <div class="mt-5 flex flex-col gap-2">
+    {certifications.map((certification) => (
+      <CertificationCard certification={certification} />
+    ))}
+  </div>
+</section>
+</BaseLayout>

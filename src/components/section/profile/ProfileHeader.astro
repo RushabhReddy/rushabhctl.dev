@@ -1,0 +1,41 @@
+---
+import { Image } from "astro:assets"
+import { getImage } from "astro:assets"
+import avatar from "@/assets/images/avatar.jpg"
+
+const image = await getImage({
+  src: avatar,
+  format: "avif",
+})
+---
+
+<div class="flex items-center gap-4">
+  <div class="relative shrink-0 overflow-hidden rounded-full">
+    <Image
+      loading="eager"
+      src={image.src}
+      alt="Rushabh Chamle"
+      width={92}
+      height={92}
+      class="rounded-full"
+    />
+  </div>
+
+  <div class="flex flex-col gap-2">
+    <div class="flex flex-col gap-0.5">
+      <h1 class="font-heading text-xl font-semibold leading-tight">
+        Rushabh Chamle
+      </h1>
+
+      <p class="font-sans text-base leading-tight text-foreground">
+        DevOps / Platform Engineer
+      </p>
+    </div>
+
+    <span
+      class="w-max rounded-full bg-muted-foreground/40 px-2 py-1 font-mono text-sm leading-none text-foreground"
+    >
+      @rushabhctl
+    </span>
+  </div>
+</div>
