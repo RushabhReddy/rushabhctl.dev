@@ -18,7 +18,7 @@ export const siteConfig = {
     url: "https://www.rushabhctl.dev",
 
     // Your name, utilized in copyright strings and author meta tags
-    author: "Rushabh chamle",
+    author: "Rushabh Chamle",
 
     // The primary language attribute for HTML accessibility engines (e.g., "en", "id")
     locale: "en",
