@@ -22,6 +22,18 @@ const fullTitle = isHome
 const description = pageDescription || config.site.description
 const socialImage = new URL(image || "/og-image.png", config.site.url)
 const canonicalURL = new URL(Astro.url.pathname, config.site.url)
+
+const personSchema = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: "Rushabh Chamle",
+  url: config.site.url,
+  jobTitle: "DevOps Engineer",
+  sameAs: [
+    "https://github.com/RushabhReddy",
+    "https://www.linkedin.com/in/rushabhchamle/",
+  ],
+}
 ---
 
 {/* Global Metadata */}
@@ -53,6 +65,9 @@ const canonicalURL = new URL(Astro.url.pathname, config.site.url)
 <meta property="twitter:title" content={fullTitle} />
 <meta property="twitter:description" content={description} />
 <meta property="twitter:image" content={socialImage} />
+
+{/* Structured Data */}
+<script type="application/ld+json" set:html={JSON.stringify(personSchema)} />
 
 {/* App */}
 <meta name="apple-mobile-web-app-title" content={siteName} />
